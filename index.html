@@ -151,6 +151,35 @@ section{padding:96px 24px;}
 .included-item h4{font-family:'Fraunces',serif;font-size:18px;font-weight:700;color:var(--ink);margin-bottom:5px;}
 .included-item p{font-size:13px;color:var(--text-muted);line-height:1.6;}
 
+/* ENTREGÁVEIS (MÓDULOS) */
+.deliver-section{background:var(--off);}
+.deliver-head{text-align:center;max-width:640px;margin:0 auto 64px;}
+.modules{display:flex;flex-direction:column;gap:32px;}
+.module-card{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:48px 44px;position:relative;overflow:hidden;display:grid;grid-template-columns:1fr 1.15fr;gap:72px;align-items:center;transition:transform 0.35s cubic-bezier(0.16,1,0.3,1),box-shadow 0.35s;}
+.module-card:nth-child(even){grid-template-columns:1.15fr 1fr;}
+.module-card:hover{transform:translateY(-6px);box-shadow:0 24px 60px rgba(123,0,212,0.12);}
+.module-accent{position:absolute;top:0;left:0;right:0;height:4px;border-radius:16px 16px 0 0;}
+.module-card:nth-child(3n+1) .module-accent{background:linear-gradient(90deg,var(--fuchsia),var(--coral));}
+.module-card:nth-child(3n+2) .module-accent{background:linear-gradient(90deg,var(--violet),var(--fuchsia));}
+.module-card:nth-child(3n) .module-accent{background:linear-gradient(90deg,var(--coral),var(--amber));}
+.module-media{position:relative;display:flex;justify-content:center;}
+.module-card:nth-child(even) .module-media{order:2;}
+.module-frame{position:relative;width:100%;max-width:340px;}
+.module-frame .photo-inner::before{content:attr(data-n);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-size:110px;font-weight:900;color:rgba(255,255,255,0.08);}
+.module-frame .photo-inner img{position:relative;z-index:1;}
+.module-badge{bottom:-18px;right:-18px;}
+.module-card:nth-child(even) .module-badge{right:auto;left:-18px;}
+.module-text .section-label{margin-bottom:12px;}
+.module-text h3{font-family:'Fraunces',serif;font-size:clamp(26px,3.4vw,38px);font-weight:700;line-height:1.15;color:var(--ink);margin-bottom:20px;}
+.module-text p{font-size:15px;color:var(--text-muted);line-height:1.9;font-weight:300;}
+.module-text p strong{color:var(--text-body);font-weight:500;}
+.deliver-cta{text-align:center;margin-top:56px;}
+.deliver-cta p{margin-top:16px;font-size:13px;color:var(--text-muted);}
+
+/* BÔNUS */
+.bonus-section{background:var(--surface);}
+.module-sub{font-family:'Fraunces',serif;font-style:italic;font-weight:300;font-size:clamp(17px,2vw,20px);line-height:1.5;color:var(--fuchsia);margin:-6px 0 18px;}
+
 /* PARTNER */
 .partner-section{background:var(--white);position:relative;overflow:hidden;}
 .partner-inner{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1.3fr;gap:72px;align-items:center;}
@@ -190,6 +219,8 @@ section{padding:96px 24px;}
 .testimonial-text{font-size:14px;color:rgba(255,255,255,0.65);line-height:1.8;margin-top:14px;font-style:italic;position:relative;z-index:1;}
 .testimonial-author strong{display:block;font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:rgba(255,255,255,0.85);margin-bottom:2px;}
 .testimonial-author span{font-size:12px;color:rgba(255,255,255,0.35);}
+
+.results-disclaimer{position:relative;z-index:1;max-width:680px;margin:40px auto 0;text-align:center;font-size:12px;line-height:1.7;color:rgba(255,255,255,0.35);}
 
 /* FOR WHO */
 .forwho-section{background:var(--off);}
@@ -288,6 +319,10 @@ footer a{color:rgba(255,255,255,0.35);text-decoration:none;}
   .stat-badge-1,.stat-badge-2{position:static;transform:none;animation:none;padding:12px 18px;flex:1;text-align:center;}
   .stat-badge .stat-num{font-size:22px;}
   .stat-badge .stat-label{font-size:9px;}
+  .module-card,.module-card:nth-child(even){grid-template-columns:1fr;gap:44px;padding:36px 28px;}
+  .module-card .module-media,.module-card:nth-child(even) .module-media{order:-1;}
+  .module-frame{max-width:300px;margin:0 auto;}
+  .module-badge,.module-card:nth-child(even) .module-badge{right:-12px;left:auto;}
 }
 @media(max-width:768px){
   .pain-grid,.pillars,.included-grid,.testimonials-grid,.forwho-grid{grid-template-columns:1fr;}
@@ -311,7 +346,7 @@ footer a{color:rgba(255,255,255,0.35);text-decoration:none;}
     <p class="hero-eyebrow">Método PSM - Permissão para Ser Magra</p>
     <h1 class="hero-headline">
       Você não está condenada a ser gorda para sempre,<br>Nem viver eternamente de dieta.<br>
-      <span class="highlight">Veja como quebrar esse ciclo em apenas 45 dias</span>
+      <span class="highlight">Aprenda em 45 dias como quebrar esse ciclo</span>
     </h1>
     <p class="hero-sub">
       Pare de lutar contra si mesma. Descubra como silenciar os sabotadores, as crenças e as emoções que bloqueiam seu emagrecimento.</p>
@@ -333,7 +368,7 @@ footer a{color:rgba(255,255,255,0.35);text-decoration:none;}
   <div class="proof-item"><div class="proof-pip"></div><strong>+2.000</strong>&nbsp;mulheres transformadas</div>
   <div class="proof-item"><div class="proof-pip"></div>Avaliação <strong>4.9 / 5</strong></div>
   <div class="proof-item"><div class="proof-pip"></div>Nutricionista <strong>CRN-3 68385</strong></div>
-  <div class="proof-item"><div class="proof-pip"></div><strong>Garantia</strong> incondicional de 7 dias</div>
+  <div class="proof-item"><div class="proof-pip"></div><strong>Garantia</strong> de 7 dias</div>
 </div>
 
 <!-- PAIN -->
@@ -433,7 +468,248 @@ footer a{color:rgba(255,255,255,0.35);text-decoration:none;}
       <div class="included-item"><div class="included-icon">🧠</div><div><h4>Técnicas de Reprogramação</h4><p>Exercícios práticos para transformar crenças limitantes em determinação real e consistente.</p></div></div>
       <div class="included-item"><div class="included-icon">⚡</div><div><h4>Protocolo Anti-Sabotagem</h4><p>Ferramentas específicas para identificar e bloquear os gatilhos que destroem sua disciplina.</p></div></div>
       <div class="included-item"><div class="included-icon">📅</div><div><h4>Acesso por 1 ano completo</h4><p>Sem pressa. Revise o conteúdo quantas vezes precisar durante 365 dias.</p></div></div>
-      <div class="included-item"><div class="included-icon">💎</div><div><h4>Sem nada extra</h4><p>Sem nutricionista particular, personal trainer, medicamentos ou cirurgias necessários.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ENTREGÁVEIS (MÓDULOS) -->
+<section class="deliver-section" id="entregaveis">
+  <div class="container-wide">
+    <div class="deliver-head reveal">
+      <span class="section-label">Por dentro do método</span>
+      <h2 class="section-title" style="margin-top:10px;">Sua jornada, <em>módulo a módulo</em></h2>
+      <p class="body-text" style="margin-top:16px;">São 5 módulos e 28 aulas para destravar sua mente, desenvolver disciplina e conquistar, de uma vez por todas, a permissão para ser magra.</p>
+    </div>
+
+    <div class="modules">
+
+      <!-- Módulo 1: imagem à esquerda, texto à direita -->
+      <div class="module-card">
+        <div class="module-accent"></div>
+        <div class="module-media reveal-left">
+          <div class="module-frame">
+            <div class="photo-glow photo-glow-1"></div>
+            <div class="photo-glow photo-glow-2"></div>
+            <div class="photo-border">
+              <div class="photo-inner" data-n="01">
+                <img src="1.jpg" alt="Módulo 1 – Desbloqueando seu emagrecimento" onerror="this.style.display='none';">
+              </div>
+            </div>
+            <div class="stat-badge module-badge"><span class="stat-num">4</span><span class="stat-label">aulas</span></div>
+          </div>
+        </div>
+        <div class="module-text reveal-right">
+          <span class="section-label">Módulo 1</span>
+          <h3>Desbloqueando seu emagrecimento</h3>
+          <p><strong>Aula 1</strong> - Prioridade; <strong>Aula 2</strong> - Ganhos e perdas do emagrecimento; <strong>Aula 3</strong> - Sabotadores; <strong>Aula 4</strong> - Crenças Limitantes.</p>
+        </div>
+      </div>
+
+      <!-- Módulo 2: imagem à direita, texto à esquerda -->
+      <div class="module-card">
+        <div class="module-accent"></div>
+        <div class="module-media reveal-right">
+          <div class="module-frame">
+            <div class="photo-glow photo-glow-1"></div>
+            <div class="photo-glow photo-glow-2"></div>
+            <div class="photo-border">
+              <div class="photo-inner" data-n="02">
+                <img src="2.jpg" alt="Módulo 2 – Desenvolvendo disciplina" onerror="this.style.display='none';">
+              </div>
+            </div>
+            <div class="stat-badge module-badge"><span class="stat-num">5</span><span class="stat-label">aulas</span></div>
+          </div>
+        </div>
+        <div class="module-text reveal-left">
+          <span class="section-label">Módulo 2</span>
+          <h3>Desenvolvendo disciplina</h3>
+          <p><strong>Aula 1</strong> - Combatendo o desânimo; <strong>Aula 2</strong> - Rotina de organização; <strong>Aula 3</strong> - Hábitos ruins; <strong>Aula 4</strong> - Transformando hábitos Ruins em bons; <strong>Aula 5</strong> - O Músculo da Disciplina.</p>
+        </div>
+      </div>
+
+      <!-- Módulo 3: imagem à esquerda, texto à direita -->
+      <div class="module-card">
+        <div class="module-accent"></div>
+        <div class="module-media reveal-left">
+          <div class="module-frame">
+            <div class="photo-glow photo-glow-1"></div>
+            <div class="photo-glow photo-glow-2"></div>
+            <div class="photo-border">
+              <div class="photo-inner" data-n="03">
+                <img src="3.jpg" alt="Módulo 3 – Mente Vs Emagrecimento" onerror="this.style.display='none';">
+              </div>
+            </div>
+            <div class="stat-badge module-badge"><span class="stat-num">8</span><span class="stat-label">aulas</span></div>
+          </div>
+        </div>
+        <div class="module-text reveal-right">
+          <span class="section-label">Módulo 3</span>
+          <h3>Mente Vs Emagrecimento</h3>
+          <p><strong>Aula 1</strong> - Fome vs Vontade de comer; <strong>Aula 2</strong> - Você tem permissão?; <strong>Aula 3</strong> - Uma conversa franca; <strong>Aula 4</strong> - Desenvolvendo uma mente forte; <strong>Aula 5</strong> - Lidando com as quedas; <strong>Aula 6</strong> - Metas; <strong>Aula 7</strong> - Foco; <strong>Aula 8</strong> - uma ferramenta poderosa.</p>
+        </div>
+      </div>
+
+      <!-- Módulo 4: imagem à direita, texto à esquerda -->
+      <div class="module-card">
+        <div class="module-accent"></div>
+        <div class="module-media reveal-right">
+          <div class="module-frame">
+            <div class="photo-glow photo-glow-1"></div>
+            <div class="photo-glow photo-glow-2"></div>
+            <div class="photo-border">
+              <div class="photo-inner" data-n="04">
+                <img src="4.jpg" alt="Módulo 4 – Vida Saudável" onerror="this.style.display='none';">
+              </div>
+            </div>
+            <div class="stat-badge module-badge"><span class="stat-num">7</span><span class="stat-label">aulas</span></div>
+          </div>
+        </div>
+        <div class="module-text reveal-left">
+          <span class="section-label">Módulo 4</span>
+          <h3>Vida Saudável</h3>
+          <p><strong>Aula 1</strong> - Tudo Posso mas nem tudo me convém; <strong>Aula 2</strong> - Gatilhos que te levam a comer; <strong>Aula 3</strong> - Alimentação saudável; <strong>Aula 4</strong> - Segredo dos Rótulos; <strong>Aula 5</strong> - Refeições Livres; <strong>Aula 6</strong> - A importância da atividade física; <strong>Aula 7</strong> - Higiene do Sono.</p>
+        </div>
+      </div>
+
+      <!-- Módulo 5: imagem à esquerda, texto à direita -->
+      <div class="module-card">
+        <div class="module-accent"></div>
+        <div class="module-media reveal-left">
+          <div class="module-frame">
+            <div class="photo-glow photo-glow-1"></div>
+            <div class="photo-glow photo-glow-2"></div>
+            <div class="photo-border">
+              <div class="photo-inner" data-n="05">
+                <img src="5.jpg" alt="Módulo 5 – Permissão concedida" onerror="this.style.display='none';">
+              </div>
+            </div>
+            <div class="stat-badge module-badge"><span class="stat-num">4</span><span class="stat-label">aulas</span></div>
+          </div>
+        </div>
+        <div class="module-text reveal-right">
+          <span class="section-label">Módulo 5</span>
+          <h3>Permissão concedida</h3>
+          <p><strong>Aula 1</strong> - Efeito Platô: como se livrar dele; <strong>Aula 2</strong> - Autoestima; <strong>Aula 3</strong> - A importância da comunidade; <strong>Aula 4</strong> - Permissão concedida.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="deliver-cta reveal">
+      <a href="https://pay.kiwify.com.br/THrFHlg" class="btn-primary pulse-btn">Quero acessar os 5 módulos <span class="arrow">→</span></a>
+      <p>🔒 Compra 100% segura · Garantia de 7 dias · Acesso imediato</p>
+    </div>
+  </div>
+</section>
+
+<!-- BÔNUS -->
+<section class="bonus-section" id="bonus">
+  <div class="container-wide">
+    <div class="deliver-head reveal">
+      <span class="section-label">Presentes para você</span>
+      <h2 class="section-title" style="margin-top:10px;">E ainda leva <em>4 bônus</em> exclusivos</h2>
+      <p class="body-text" style="margin-top:16px;">Para reforçar sua jornada, você recebe aulas extras que aprofundam constância, controle e orientação nutricional.</p>
+    </div>
+
+    <div class="modules">
+
+      <!-- Bônus 1: imagem à esquerda, texto à direita -->
+      <div class="module-card">
+        <div class="module-accent"></div>
+        <div class="module-media reveal-left">
+          <div class="module-frame">
+            <div class="photo-glow photo-glow-1"></div>
+            <div class="photo-glow photo-glow-2"></div>
+            <div class="photo-border">
+              <div class="photo-inner" data-n="B1">
+                <img src="6.jpg" alt="Bônus 1 – Combatendo os sabotadores" onerror="this.style.display='none';">
+              </div>
+            </div>
+            <div class="stat-badge module-badge"><span class="stat-num">🎁</span><span class="stat-label">Bônus 1</span></div>
+          </div>
+        </div>
+        <div class="module-text reveal-right">
+          <span class="section-label">Bônus 1</span>
+          <h3>Combatendo os sabotadores</h3>
+          <p class="module-sub">Você está cansada de não ter resultados?</p>
+          <p>A aula que vai mudar como você vê a sua vida e o mundo ao seu redor.</p>
+        </div>
+      </div>
+
+      <!-- Bônus 2: imagem à direita, texto à esquerda -->
+      <div class="module-card">
+        <div class="module-accent"></div>
+        <div class="module-media reveal-right">
+          <div class="module-frame">
+            <div class="photo-glow photo-glow-1"></div>
+            <div class="photo-glow photo-glow-2"></div>
+            <div class="photo-border">
+              <div class="photo-inner" data-n="B2">
+                <img src="7.jpg" alt="Bônus 2 – Imersão sobre Constância" onerror="this.style.display='none';">
+              </div>
+            </div>
+            <div class="stat-badge module-badge"><span class="stat-num">🎁</span><span class="stat-label">Bônus 2</span></div>
+          </div>
+        </div>
+        <div class="module-text reveal-left">
+          <span class="section-label">Bônus 2</span>
+          <h3>Imersão sobre Constância</h3>
+          <p class="module-sub">Constância no processo de emagrecimento</p>
+          <p>Como se manter focada no processo mesmo quando você desliza?</p>
+        </div>
+      </div>
+
+      <!-- Bônus 3: imagem à esquerda, texto à direita -->
+      <div class="module-card">
+        <div class="module-accent"></div>
+        <div class="module-media reveal-left">
+          <div class="module-frame">
+            <div class="photo-glow photo-glow-1"></div>
+            <div class="photo-glow photo-glow-2"></div>
+            <div class="photo-border">
+              <div class="photo-inner" data-n="B3">
+                <img src="8.jpg" alt="Bônus 3 – Sem excessos" onerror="this.style.display='none';">
+              </div>
+            </div>
+            <div class="stat-badge module-badge"><span class="stat-num">🎁</span><span class="stat-label">Bônus 3</span></div>
+          </div>
+        </div>
+        <div class="module-text reveal-right">
+          <span class="section-label">Bônus 3</span>
+          <h3>Sem excessos</h3>
+          <p class="module-sub">Como vencer os excessos?</p>
+          <p>Como vencer os excessos, ser feliz e estar no controle?</p>
+        </div>
+      </div>
+
+      <!-- Bônus 4: imagem à direita, texto à esquerda -->
+      <div class="module-card">
+        <div class="module-accent"></div>
+        <div class="module-media reveal-right">
+          <div class="module-frame">
+            <div class="photo-glow photo-glow-1"></div>
+            <div class="photo-glow photo-glow-2"></div>
+            <div class="photo-border">
+              <div class="photo-inner" data-n="B4">
+                <img src="nutrithiago.png" alt="Bônus 4 – Aula com o Nutri, Thiago Parrudo" onerror="this.style.display='none';">
+              </div>
+            </div>
+            <div class="stat-badge module-badge"><span class="stat-num">🎁</span><span class="stat-label">Bônus 4</span></div>
+          </div>
+        </div>
+        <div class="module-text reveal-left">
+          <span class="section-label">Bônus 4</span>
+          <h3>Aula com o Nutri</h3>
+          <p class="module-sub">O nutri responde</p>
+          <p>Uma aula com o Nutricionista Thiago Parrudo, onde ele tira as principais dúvidas sobre emagrecimento, e também outra aula onde ele explica o cardápio disponível aqui no método.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="deliver-cta reveal">
+      <a href="https://pay.kiwify.com.br/THrFHlg" class="btn-primary pulse-btn">Quero garantir meus bônus <span class="arrow">→</span></a>
+      <p>🔒 Compra 100% segura · Garantia de 7 dias · Acesso imediato</p>
     </div>
   </div>
 </section>
@@ -499,7 +775,7 @@ footer a{color:rgba(255,255,255,0.35);text-decoration:none;}
       <div class="testimonial">
         <div class="testimonial-photo">
           <img src="ivonete.png" alt="Ivonete – antes e depois"
-            onerror="this.parentElement.innerHTML='<div class=&quot;testimonial-photo-fallback&quot;>IV</div><div class=&quot;testimonial-photo-shade&quot;></div><div class=&quot;testimonial-result&quot;>−9kg em 4 meses</div>';">
+            onerror="this.parentElement.innerHTML='<div class=&quot;testimonial-photo-fallback&quot;>IV</div><div class=&quot;testimonial-photo-shade&quot;></div><div class=&quot;testimonial-result&quot;>−15kg em 4 meses</div>';">
           <div class="testimonial-photo-shade"></div>
           <div class="testimonial-result">−15kg em 4 meses</div>
         </div>
@@ -523,6 +799,7 @@ footer a{color:rgba(255,255,255,0.35);text-decoration:none;}
         </div>
       </div>
     </div>
+    <p class="results-disclaimer reveal">* Os depoimentos e resultados apresentados são experiências individuais e não representam garantia de resultado. Cada pessoa responde de forma diferente, e os resultados dependem de dedicação, constância e das características de cada organismo.</p>
   </div>
 </section>
 
@@ -564,7 +841,7 @@ footer a{color:rgba(255,255,255,0.35);text-decoration:none;}
       <a href="https://pay.kiwify.com.br/THrFHlg" class="btn-primary pulse-btn" style="width:100%;justify-content:center;font-size:16px;padding:22px;">Quero começar minha transformação <span class="arrow">→</span></a>
       <div class="guarantee-strip">
         <span class="icon">🛡️</span>
-        <p><strong>Garantia incondicional de 7 dias.</strong> Se por qualquer motivo você não ficar satisfeita, devolvemos 100% do seu dinheiro. Sem perguntas, sem burocracia.</p>
+        <p><strong>Garantia de 7 dias.</strong> Se por qualquer motivo você não ficar satisfeita, devolvemos 100% do seu dinheiro. Sem perguntas, sem burocracia.</p>
       </div>
     </div>
   </div>
@@ -582,7 +859,7 @@ footer a{color:rgba(255,255,255,0.35);text-decoration:none;}
       <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Funciona para quem tem muito peso a perder? <span class="faq-icon">+</span></button><div class="faq-a">Sim. O método trabalha na raiz do problema — a mente — por isso funciona independente da quantidade de peso que você precisa eliminar. Mulheres com 10kg e mulheres com 60kg a perder tiveram resultados expressivos.</div></div>
       <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Preciso de academia ou personal trainer? <span class="faq-icon">+</span></button><div class="faq-a">Não. O PSM foi criado para ser acessível. Você não precisa de academia, personal trainer, medicamentos ou qualquer outro gasto além do acesso ao método.</div></div>
       <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">O plano alimentar é personalizado para mim? <span class="faq-icon">+</span></button><div class="faq-a">O plano alimentar foi elaborado pelo Nutricionista Thiago Parrudo (CRN-3 68385) para ser prático e funcional no dia a dia da mulher brasileira. Ele serve como base sólida e é adaptável à sua rotina.</div></div>
-      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Em quanto tempo vejo resultados? <span class="faq-icon">+</span></button><div class="faq-a">Cada organismo responde de forma diferente. Mas os relatos mais comuns são de perceber mudança de comportamento nas primeiras semanas e resultados físicos visíveis entre 30 e 90 dias. O mais importante: essa vez é para sempre.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Em quanto tempo vejo resultados? <span class="faq-icon">+</span></button><div class="faq-a">Cada organismo responde de forma diferente, e o ritmo é só seu. O conteúdo foi organizado para que você assista e aprenda tudo o que precisa ser feito em cerca de 45 dias, mas esse não é o prazo da sua mudança: você tem 1 ano de acesso para rever as aulas e colocar tudo em prática no seu tempo. Os resultados dependem da sua dedicação e de como você aplica o método.</div></div>
       <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Como funciona a garantia de 7 dias? <span class="faq-icon">+</span></button><div class="faq-a">Você tem 7 dias corridos a partir da compra para acessar todo o conteúdo. Se não ficar satisfeita por qualquer motivo, basta enviar uma mensagem e reembolsamos 100% do valor pago. Simples assim, sem questionamentos.</div></div>
     </div>
   </div>
@@ -603,7 +880,7 @@ footer a{color:rgba(255,255,255,0.35);text-decoration:none;}
 
 <!-- FOOTER -->
 <footer>
-  <p>© 2026 Método PSM – Permissão Para Ser Magra · Michelle Leite<br>Plano alimentar elaborado por Thiago Parrudo · Nutricionista CRN-3 68385<br><a href="#">Política de Privacidade</a> · <a href="#">Termos de Uso</a></p>
+  <p>© 2026 Método PSM – Permissão Para Ser Magra · Michelle Leite<br>Plano alimentar elaborado por Thiago Parrudo · Nutricionista CRN-3 68385<br>Os resultados variam de pessoa para pessoa e dependem do empenho de cada aluna.<br><a href="privacidade.html">Política de Privacidade</a> · <a href="termos.html">Termos de Uso</a></p>
 </footer>
 
 <!-- STICKY CTA -->

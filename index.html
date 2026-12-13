@@ -264,9 +264,10 @@ section{padding:96px 24px;}
 /* PILHA DA OFERTA */
 .offer-stack{list-style:none;position:relative;z-index:1;margin:0 0 32px;text-align:left;display:flex;flex-direction:column;}
 .offer-stack li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:13px 0;border-bottom:1px dashed rgba(255,255,255,0.12);font-size:14px;color:rgba(255,255,255,0.72);}
-.offer-stack li span:last-child{font-family:'Syne',sans-serif;font-weight:700;font-size:13px;color:rgba(255,255,255,0.5);white-space:nowrap;}
+.offer-stack li span:last-child{font-family:'Syne',sans-serif;font-weight:700;font-size:13px;color:rgba(255,255,255,0.55);white-space:nowrap;text-decoration:line-through;text-decoration-color:var(--coral);text-decoration-thickness:2px;}
 .offer-stack li.total{border-bottom:none;padding-top:20px;font-weight:500;color:#fff;font-size:15px;}
-.offer-stack li.total span:last-child{font-size:17px;color:var(--amber);}
+.offer-stack li.total span:last-child{font-size:18px;color:var(--amber);text-decoration:line-through;text-decoration-color:var(--coral);text-decoration-thickness:3px;}
+.price-only{font-family:'Syne',sans-serif;font-size:13px;font-weight:800;letter-spacing:0.35em;text-transform:uppercase;color:var(--amber);margin-bottom:6px;}
 .price-fine{position:relative;z-index:1;margin-top:18px;font-size:12px;color:rgba(255,255,255,0.4);line-height:1.6;text-align:center;}
 
 /* SEM MISTÉRIO (PASSOS) */
@@ -857,7 +858,7 @@ fbq('track','PageView');
         <li class="total"><span>Valor total dos itens</span><span>R$ 797</span></li>
       </ul>
       <div class="price-amount">
-        <div class="price-from">De R$ 797 por apenas</div>
+        <div class="price-only">Por apenas</div>
         <div class="price-value"><sup>R$</sup>147</div>
         <div class="price-installment">à vista, ou em até 12x de R$ 15,20 no cartão de crédito (com juros)</div>
       </div>

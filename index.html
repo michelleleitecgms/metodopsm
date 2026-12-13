@@ -261,6 +261,28 @@ section{padding:96px 24px;}
 .guarantee-strip p{font-size:13px;color:rgba(255,255,255,0.55);line-height:1.5;text-align:left;}
 .guarantee-strip strong{color:var(--amber);}
 
+/* PILHA DA OFERTA */
+.offer-stack{list-style:none;position:relative;z-index:1;margin:0 0 32px;text-align:left;display:flex;flex-direction:column;}
+.offer-stack li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:13px 0;border-bottom:1px dashed rgba(255,255,255,0.12);font-size:14px;color:rgba(255,255,255,0.72);}
+.offer-stack li span:last-child{font-family:'Syne',sans-serif;font-weight:700;font-size:13px;color:rgba(255,255,255,0.5);white-space:nowrap;}
+.offer-stack li.total{border-bottom:none;padding-top:20px;font-weight:500;color:#fff;font-size:15px;}
+.offer-stack li.total span:last-child{font-size:17px;color:var(--amber);}
+.price-fine{position:relative;z-index:1;margin-top:18px;font-size:12px;color:rgba(255,255,255,0.4);line-height:1.6;text-align:center;}
+
+/* SEM MISTÉRIO (PASSOS) */
+.steps-section{background:var(--white);}
+.steps-head{text-align:center;max-width:640px;margin:0 auto 56px;}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+.step{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:40px 26px 30px;position:relative;overflow:hidden;transition:transform 0.35s cubic-bezier(0.16,1,0.3,1),box-shadow 0.35s,border-color 0.3s;}
+.step::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;border-radius:16px 16px 0 0;background:linear-gradient(90deg,var(--fuchsia),var(--coral));}
+.step:nth-child(2)::before{background:linear-gradient(90deg,var(--violet),var(--fuchsia));}
+.step:nth-child(3)::before{background:linear-gradient(90deg,var(--coral),var(--amber));}
+.step:nth-child(4)::before{background:linear-gradient(90deg,var(--fuchsia),var(--violet));}
+.step:hover{transform:translateY(-6px);box-shadow:0 24px 60px rgba(123,0,212,0.12);border-color:rgba(232,0,111,0.25);}
+.step-num{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,var(--fuchsia),var(--violet));color:#fff;font-family:'Fraunces',serif;font-size:22px;font-weight:900;display:flex;align-items:center;justify-content:center;margin-bottom:20px;box-shadow:0 8px 20px rgba(232,0,111,0.25);}
+.step h3{font-family:'Fraunces',serif;font-size:20px;font-weight:700;line-height:1.25;color:var(--ink);margin-bottom:10px;}
+.step p{font-size:14px;color:var(--text-muted);line-height:1.7;}
+
 /* FAQ */
 .faq-section{background:var(--surface);}
 .faq-list{margin-top:52px;display:flex;flex-direction:column;border:1px solid var(--border);border-radius:16px;overflow:hidden;}
@@ -329,10 +351,23 @@ footer a{color:rgba(255,255,255,0.35);text-decoration:none;}
   .proof-bar{gap:20px;}
   .price-card{padding:36px 24px;}
   .price-value{font-size:64px;}
+  .steps{grid-template-columns:1fr;}
+}
+@media(min-width:769px) and (max-width:1000px){
+  .steps{grid-template-columns:1fr 1fr;}
 }
 </style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1774193059728631');
+fbq('track','PageView');
+</script>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1774193059728631&ev=PageView&noscript=1" alt=""/></noscript>
+
 
 <!-- HERO -->
 <section class="hero">
@@ -365,7 +400,6 @@ footer a{color:rgba(255,255,255,0.35);text-decoration:none;}
 
 <!-- PROOF BAR -->
 <div class="proof-bar">
-  <div class="proof-item"><div class="proof-pip"></div><strong>+2.000</strong>&nbsp;mulheres transformadas</div>
   <div class="proof-item"><div class="proof-pip"></div>Avaliação <strong>4.9 / 5</strong></div>
   <div class="proof-item"><div class="proof-pip"></div>Nutricionista <strong>CRN-3 68385</strong></div>
   <div class="proof-item"><div class="proof-pip"></div><strong>Garantia</strong> de 7 dias</div>
@@ -815,23 +849,50 @@ footer a{color:rgba(255,255,255,0.35);text-decoration:none;}
       <div class="price-badge">🌸 Oferta Especial</div>
       <div class="price-name">Método PSM Completo</div>
       <div class="price-desc">Permissão Para Ser Magra · Michelle Leite</div>
+      <ul class="offer-stack">
+        <li><span>Método PSM completo — 5 módulos em vídeo</span><span>R$ 347</span></li>
+        <li><span>Plano alimentar profissional (Nutri CRN-3 68385)</span><span>R$ 147</span></li>
+        <li><span>Protocolo Anti-Sabotagem + técnicas de reprogramação</span><span>R$ 97</span></li>
+        <li><span>4 bônus exclusivos</span><span>R$ 206</span></li>
+        <li class="total"><span>Valor total dos itens</span><span>R$ 797</span></li>
+      </ul>
       <div class="price-amount">
-        <div class="price-value"><sup>R$</sup>247</div>
-        <div class="price-installment">ou em até 12x de R$ 25,55 no cartão</div>
+        <div class="price-from">De R$ 797 por apenas</div>
+        <div class="price-value"><sup>R$</sup>147</div>
+        <div class="price-installment">à vista, ou em até 12x de R$ 15,20 no cartão de crédito (com juros)</div>
       </div>
       <ul class="price-features">
         <li>Acesso completo a todas as aulas em vídeo</li>
         <li>Plano alimentar profissional (Nutricionista CRN-3 68385)</li>
         <li>Técnicas de reprogramação mental</li>
         <li>Protocolo anti-sabotagem exclusivo</li>
+        <li>Os 4 bônus: Sabotadores, Constância, Sem Excessos e Aula com o Nutri</li>
         <li>Acesso por 1 ano completo</li>
         <li>Suporte via plataforma</li>
+        <li>Garantia de 7 dias</li>
       </ul>
       <a href="https://pay.kiwify.com.br/THrFHlg" class="btn-primary pulse-btn" style="width:100%;justify-content:center;font-size:16px;padding:22px;">Quero começar minha transformação <span class="arrow">→</span></a>
+      <p class="price-fine">* O parcelamento no cartão de crédito tem juros: 12x de R$ 15,20 (total de R$ 182,40). O valor final é exibido no checkout antes de você confirmar o pagamento.</p>
       <div class="guarantee-strip">
         <span class="icon">🛡️</span>
         <p><strong>Garantia de 7 dias.</strong> Se por qualquer motivo você não ficar satisfeita, devolvemos 100% do seu dinheiro. Sem perguntas, sem burocracia.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEM MISTÉRIO -->
+<section class="steps-section" id="como-funciona">
+  <div class="container-wide">
+    <div class="steps-head reveal">
+      <span class="section-label">Sem mistério</span>
+      <h2 class="section-title" style="margin-top:10px;">O que acontece <em>depois</em> que você compra</h2>
+    </div>
+    <div class="steps stagger reveal">
+      <div class="step"><div class="step-num">1</div><h3>Você garante sua vaga</h3><p>Clica no botão e finaliza o pagamento com segurança na Kiwify — Pix ou cartão de crédito.</p></div>
+      <div class="step"><div class="step-num">2</div><h3>Recebe o acesso no e-mail</h3><p>Assim que o pagamento é confirmado, a Kiwify envia seus dados de acesso para o seu e-mail.</p></div>
+      <div class="step"><div class="step-num">3</div><h3>Sua primeira aula: a sua prioridade</h3><p>Você começa pela aula da prioridade: nela, você aprende a identificar qual é a sua prioridade — no singular. É essa prioridade que vai nortear todo o seu processo no PSM.</p></div>
+      <div class="step"><div class="step-num">4</div><h3>Segue no seu ritmo</h3><p>Conteúdo pensado para cerca de 45 dias, com 1 ano de acesso para rever quando quiser.</p></div>
     </div>
   </div>
 </section>
@@ -844,12 +905,17 @@ footer a{color:rgba(255,255,255,0.35);text-decoration:none;}
       <h2 class="section-title" style="margin-top:10px;">Perguntas que toda mulher faz <em>antes</em> de decidir</h2>
     </div>
     <div class="faq-list reveal">
-      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Preciso ter experiência com nutrição ou psicologia? <span class="faq-icon">+</span></button><div class="faq-a">Não. O PSM foi desenvolvido para mulheres comuns, sem nenhum conhecimento prévio. A linguagem é acessível, prática e direta. Você vai entender tudo desde a primeira aula.</div></div>
-      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Funciona para quem tem muito peso a perder? <span class="faq-icon">+</span></button><div class="faq-a">Sim. O método trabalha na raiz do problema — a mente — por isso funciona independente da quantidade de peso que você precisa eliminar.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Funciona para quem precisa perder muito peso? <span class="faq-icon">+</span></button><div class="faq-a">Sim. O método trabalha na raiz do problema — a mente — por isso funciona independente da quantidade de peso que você precisa eliminar.</div></div>
       <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Preciso de academia ou personal trainer? <span class="faq-icon">+</span></button><div class="faq-a">Não é obrigatório. O PSM foi criado para ser acessível, e você pode seguir o método sem academia e sem personal trainer. Mas, se você tem condições de frequentar uma academia ou contratar um personal, não temos nenhuma objeção. Só pedimos que escolha um espaço devidamente certificado e um profissional habilitado para a função.</div></div>
-      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">O plano alimentar é personalizado para mim? <span class="faq-icon">+</span></button><div class="faq-a">O plano alimentar foi elaborado pelo Nutricionista Thiago Parrudo (CRN-3 68385) para ser prático e funcional no dia a dia da mulher brasileira. Ele serve como base sólida e é adaptável à sua rotina.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Como recebo o acesso depois de pagar? <span class="faq-icon">+</span></button><div class="faq-a">A compra é feita pela Kiwify. Assim que o pagamento é confirmado, você recebe no seu e-mail os dados para acessar a plataforma com todas as aulas, o plano alimentar e os bônus. No Pix e no cartão, a confirmação costuma ser imediata.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Posso assistir pelo celular? <span class="faq-icon">+</span></button><div class="faq-a">Sim. As aulas são em vídeo gravado e você acessa de onde quiser — celular, tablet ou computador — no seu ritmo, durante 1 ano completo.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">O plano alimentar serve para a minha rotina? <span class="faq-icon">+</span></button><div class="faq-a">O plano foi elaborado pelo Nutricionista Thiago Parrudo (CRN-3 68385) para ser prático e funcional no dia a dia da mulher brasileira. Ele serve como base sólida e é adaptável à sua rotina.</div></div>
       <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Em quanto tempo vejo resultados? <span class="faq-icon">+</span></button><div class="faq-a">Cada organismo responde de forma diferente, e o ritmo é só seu. O conteúdo foi organizado para que você assista e aprenda tudo o que precisa ser feito em cerca de 45 dias, mas esse não é o prazo da sua mudança: você tem 1 ano de acesso para rever as aulas e colocar tudo em prática no seu tempo. Os resultados dependem da sua dedicação e de como você aplica o método.</div></div>
-      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Como funciona a garantia de 7 dias? <span class="faq-icon">+</span></button><div class="faq-a">Você tem 7 dias corridos a partir da compra para acessar todo o conteúdo. Se não ficar satisfeita por qualquer motivo, basta enviar uma mensagem e reembolsamos 100% do valor pago. Simples assim, sem questionamentos.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">E se eu não gostar? Como funciona a garantia? <span class="faq-icon">+</span></button><div class="faq-a">Você tem 7 dias corridos a partir da compra para acessar todo o conteúdo. Se não ficar satisfeita por qualquer motivo, você pode pedir o reembolso direto pela plataforma da Kiwify dentro desse prazo (ou, se preferir, por e-mail para michelleleitecg@gmail.com) e devolvemos 100% do valor pago. Simples assim, sem questionamentos.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Quais são as formas de pagamento? <span class="faq-icon">+</span></button><div class="faq-a">Pela Kiwify: Pix e cartão de crédito. No cartão, o parcelamento em até 12x tem juros. O valor final é exibido no checkout antes de você confirmar o pagamento.</div></div>
+    </div>
+    <div style="text-align:center;margin-top:48px;">
+      <a href="https://pay.kiwify.com.br/THrFHlg" class="btn-primary pulse-btn">Quero começar agora <span class="arrow">→</span></a>
     </div>
   </div>
 </section>
@@ -874,7 +940,7 @@ footer a{color:rgba(255,255,255,0.35);text-decoration:none;}
 
 <!-- STICKY CTA -->
 <div class="sticky-cta" id="stickyCta">
-  <a href="https://pay.kiwify.com.br/THrFHlg" class="btn-primary" style="box-shadow:0 0 40px rgba(34,197,94,0.6),0 8px 24px rgba(0,0,0,0.4);">Garantir minha vaga — R$ 247 <span class="arrow">→</span></a>
+  <a href="https://pay.kiwify.com.br/THrFHlg" class="btn-primary" style="box-shadow:0 0 40px rgba(34,197,94,0.6),0 8px 24px rgba(0,0,0,0.4);">Garantir minha vaga — R$ 147 <span class="arrow">→</span></a>
 </div>
 
 <script>
@@ -903,6 +969,11 @@ const stickyCta = document.getElementById('stickyCta');
 window.addEventListener('scroll', () => {
   stickyCta.classList.toggle('visible', window.scrollY > window.innerHeight * 0.75);
 }, { passive: true });
+
+// Meta Pixel: clique nos botões de compra (evento personalizado)
+document.querySelectorAll('a[href*="kiwify"]').forEach(a => {
+  a.addEventListener('click', () => { try { fbq('trackCustom', 'CliqueComprar'); } catch (e) {} });
+});
 
 // Parallax orbs on mouse move
 const orbs = document.querySelectorAll('.orb');
